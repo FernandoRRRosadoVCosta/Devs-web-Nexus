@@ -8,16 +8,20 @@ class NexusCard extends StatelessWidget {
     required this.child,
     this.onTap,
     this.padding = const EdgeInsets.all(AppSpacing.md),
+    this.color = AppColors.surface,
   });
 
   final Widget child;
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
 
+  /// Fundo do card; em fundos coloridos a borda some.
+  final Color color;
+
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.surface,
+      color: color,
       borderRadius: BorderRadius.circular(AppRadius.lg),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -26,7 +30,7 @@ class NexusCard extends StatelessWidget {
           padding: padding,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadius.lg),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: color == AppColors.surface ? AppColors.border : color),
           ),
           child: child,
         ),

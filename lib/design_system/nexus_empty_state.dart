@@ -7,13 +7,14 @@ class NexusEmptyState extends StatelessWidget {
   const NexusEmptyState({
     super.key,
     required this.title,
-    required this.message,
+    this.message = '',
     this.icon = Icons.inbox_outlined,
     this.actionLabel,
     this.onAction,
   });
 
   final String title;
+  /// Texto de apoio; vazio = só o título.
   final String message;
   final IconData icon;
   final String? actionLabel;
@@ -34,8 +35,10 @@ class NexusEmptyState extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             Text(title, style: AppTextStyles.subtitle, textAlign: TextAlign.center),
-            const SizedBox(height: AppSpacing.sm),
-            Text(message, style: AppTextStyles.body, textAlign: TextAlign.center),
+            if (message.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.sm),
+              Text(message, style: AppTextStyles.body, textAlign: TextAlign.center),
+            ],
             if (actionLabel != null && onAction != null) ...[
               const SizedBox(height: AppSpacing.lg),
               NexusButton(label: actionLabel!, onPressed: onAction, fullWidth: false),

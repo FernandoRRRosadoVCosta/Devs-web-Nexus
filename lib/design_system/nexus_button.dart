@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_styles.dart';
 
-enum NexusButtonType { primary, secondary, text }
+/// accent: fundo amarelo com texto navy (ex.: chamada em card escuro).
+enum NexusButtonType { primary, secondary, text, accent }
 
 class NexusButton extends StatelessWidget {
   const NexusButton({
@@ -13,6 +14,7 @@ class NexusButton extends StatelessWidget {
     this.icon,
     this.isLoading = false,
     this.fullWidth = true,
+    this.radius = AppRadius.pill,
   });
 
   final String label;
@@ -22,10 +24,13 @@ class NexusButton extends StatelessWidget {
   final bool isLoading;
   final bool fullWidth;
 
+  /// Raio dos cantos; padrão: pílula.
+  final double radius;
+
   @override
   Widget build(BuildContext context) {
     final onTap = isLoading ? null : onPressed;
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.pill));
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
     const size = Size(0, 48);
 
     final content = isLoading
@@ -34,14 +39,19 @@ class NexusButton extends StatelessWidget {
             width: 20,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: type == NexusButtonType.primary ? Colors.white : AppColors.primary,
+              color: switch (type) {
+                NexusButtonType.primary => Colors.white,
+                NexusButtonType.accent => AppColors.navy,
+                _ => AppColors.primary,
+              },
             ),
           )
         : Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[Icon(icon, size: 18), const SizedBox(width: AppSpacing.sm)],
-              Text(label, style: AppTextStyles.button),
+              // Flexible: em colunas estreitas o texto quebra em vez de estourar
+              Flexible(child: Text(label, style: AppTextStyles.button, textAlign: TextAlign.center)),
             ],
           );
 
@@ -63,6 +73,17 @@ class NexusButton extends StatelessWidget {
           style: OutlinedButton.styleFrom(
             foregroundColor: AppColors.primary,
             side: const BorderSide(color: AppColors.primary),
+            minimumSize: size,
+            shape: shape,
+          ),
+          child: content,
+        );
+      case NexusButtonType.accent:
+        button = FilledButton(
+          onPressed: onTap,
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.accent,
+            foregroundColor: AppColors.navy,
             minimumSize: size,
             shape: shape,
           ),
