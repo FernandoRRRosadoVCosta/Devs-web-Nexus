@@ -1,89 +1,46 @@
 import 'package:flutter/material.dart';
-import 'design_system/nexus_design_system.dart';
-import 'screens/login_screen.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
+
+import 'core/navigation/app_routes.dart';
+import 'core/network/api_client.dart';
+import 'core/network/mock/mock_api_client.dart';
+import 'features/auth/data/api_auth_repository.dart';
+import 'features/auth/data/platform_session_store.dart';
+import 'features/auth/domain/auth_session.dart';
+import 'features/culture/data/api_culture_repository.dart';
+import 'features/home/data/api_home_repository.dart';
+import 'features/home/data/api_mood_repository.dart';
+import 'features/news/data/api_news_publisher.dart';
+import 'features/news/data/api_news_repository.dart';
+import 'features/surveys/data/api_feedback_sender.dart';
+import 'features/surveys/data/api_mood_recorder.dart';
+import 'features/surveys/data/api_surveys_repository.dart';
+import 'nexus_site.dart';
+
+/// Único lugar onde as implementações concretas são criadas.
 void main() {
-  runApp(const MyApp());
-}
+  // URLs sem "#": /inicio em vez de /#/inicio
+  usePathUrlStrategy();
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  // Para usar a API real, troque só esta linha
+  final ApiClient apiClient = MockApiClient.nexus();
 
-  
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: AppTheme.light,
-      title: 'Nexus',
-      home: const LoginScreen(),
-    );
-  }
-}
+  final session = AuthSession(createPlatformSessionStore());
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-     
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
+  runApp(
+    NexusSite(
+      routes: AppRoutes(
+        session: session,
+        authRepository: ApiAuthRepository(apiClient),
+        homeRepository: ApiHomeRepository(apiClient),
+        moodRepository: ApiMoodRepository(apiClient),
+        cultureRepository: ApiCultureRepository(apiClient),
+        newsRepository: ApiNewsRepository(apiClient),
+        newsPublisher: ApiNewsPublisher(apiClient),
+        surveysRepository: ApiSurveysRepository(apiClient),
+        moodRecorder: ApiMoodRecorder(apiClient),
+        feedbackSender: ApiFeedbackSender(apiClient),
       ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
-    );
-  }
+    ),
+  );
 }
