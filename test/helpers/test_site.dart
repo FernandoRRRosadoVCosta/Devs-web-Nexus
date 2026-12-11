@@ -8,6 +8,12 @@ import 'package:devs_web_nexora/features/auth/domain/auth_session.dart';
 import 'package:devs_web_nexora/features/auth/domain/user.dart';
 import 'package:devs_web_nexora/features/culture/data/api_culture_repository.dart';
 import 'package:devs_web_nexora/features/culture/domain/culture_repository.dart';
+import 'package:devs_web_nexora/features/career/data/api_career_repository.dart';
+import 'package:devs_web_nexora/features/career/data/api_pdi_updater.dart';
+import 'package:devs_web_nexora/features/career/domain/career_repository.dart';
+import 'package:devs_web_nexora/features/career/domain/pdi_updater.dart';
+import 'package:devs_web_nexora/features/hierarchy/data/api_hierarchy_repository.dart';
+import 'package:devs_web_nexora/features/hierarchy/domain/hierarchy_repository.dart';
 import 'package:devs_web_nexora/features/home/data/api_home_repository.dart';
 import 'package:devs_web_nexora/features/home/data/api_mood_repository.dart';
 import 'package:devs_web_nexora/features/home/domain/home_repository.dart';
@@ -18,7 +24,12 @@ import 'package:devs_web_nexora/features/surveys/data/api_feedback_sender.dart';
 import 'package:devs_web_nexora/features/surveys/data/api_mood_recorder.dart';
 import 'package:devs_web_nexora/features/surveys/data/api_surveys_repository.dart';
 import 'package:devs_web_nexora/features/surveys/domain/surveys_repository.dart';
+import 'package:devs_web_nexora/features/tracks/data/api_track_enroller.dart';
+import 'package:devs_web_nexora/features/tracks/data/api_tracks_repository.dart';
+import 'package:devs_web_nexora/features/tracks/domain/track_enroller.dart';
+import 'package:devs_web_nexora/features/tracks/domain/tracks_repository.dart';
 import 'package:devs_web_nexora/nexus_site.dart';
+import 'package:devs_web_nexora/shared/sidebar_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -44,6 +55,12 @@ Future<AuthSession> pumpSite(
   CultureRepository? cultureRepository,
   NewsRepository? newsRepository,
   SurveysRepository? surveysRepository,
+  HierarchyRepository? hierarchyRepository,
+  SidebarController? sidebarController,
+  TracksRepository? tracksRepository,
+  TrackEnroller? trackEnroller,
+  CareerRepository? careerRepository,
+  PdiUpdater? pdiUpdater,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -65,6 +82,12 @@ Future<AuthSession> pumpSite(
         surveysRepository: surveysRepository ?? ApiSurveysRepository(api),
         moodRecorder: ApiMoodRecorder(api),
         feedbackSender: ApiFeedbackSender(api),
+        hierarchyRepository: hierarchyRepository ?? ApiHierarchyRepository(api),
+        sidebarController: sidebarController ?? DefaultSidebarController(),
+        tracksRepository: tracksRepository ?? ApiTracksRepository(api),
+        trackEnroller: trackEnroller ?? ApiTrackEnroller(api),
+        careerRepository: careerRepository ?? ApiCareerRepository(api),
+        pdiUpdater: pdiUpdater ?? ApiPdiUpdater(api),
       ),
     ),
   );

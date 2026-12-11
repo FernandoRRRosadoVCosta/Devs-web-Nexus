@@ -1,11 +1,11 @@
 {
-    "name": "devs_web_nexora",
-    "short_name": "devs_web_nexora",
+    "name": "Nexus",
+    "short_name": "Nexus",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F0F3FE",
+    "theme_color": "#4361D8",
+    "description": "Plataforma corporativa de cultura, gestão de pessoas e capacitação interna",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

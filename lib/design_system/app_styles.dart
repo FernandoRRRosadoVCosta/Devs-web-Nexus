@@ -35,6 +35,8 @@ class AppTextStyles {
   static const bannerTitle = TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.textPrimary);
   /// Título de item de lista (ex.: notícia do feed).
   static const itemTitle = TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary);
+  /// Nome em destaque (ex.: cartão do perfil).
+  static const profileName = TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.textPrimary);
   static const subtitle = TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary);
   static const body = TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary);
   static const label = TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary);
