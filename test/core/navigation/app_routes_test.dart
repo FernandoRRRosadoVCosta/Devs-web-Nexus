@@ -51,10 +51,10 @@ void main() {
   });
 
   testWidgets('sessão salva abre direto a página da URL (F5)', (tester) async {
-    await pumpSite(tester, initialRoute: '/trilhas', loggedIn: true);
+    await pumpSite(tester, initialRoute: '/pdi', loggedIn: true);
     await tester.pumpAndSettle();
-    expect(currentRoute(tester), '/trilhas');
-    expect(find.text('Tela em construção'), findsOneWidget);
+    expect(currentRoute(tester), '/pdi');
+    expect(find.text('ana.souza@nexus.com.br'), findsOneWidget);
   });
 
   testWidgets('URL inválida mostra a 404 e "Ir para o início" funciona', (tester) async {

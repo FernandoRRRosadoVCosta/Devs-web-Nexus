@@ -37,14 +37,21 @@ void main() {
     expect((data['news'] as List).first, {'title': 'Novo programa de mentoria', 'date': 'Hoje'});
   });
 
-  test('POST /employees aparece no GET /employees seguinte', () async {
-    final before = (await api.get('/employees')).data! as List;
-    final created = await api.post('/employees', body: {'name': 'Lucas', 'role': 'Estagiário', 'team': 'Produto'});
+  test('GET /hierarchy devolve pessoas com gestor e vagas abertas', () async {
+    final data = (await api.get('/hierarchy')).data! as Map<String, dynamic>;
+    final people = data['people'] as List;
+    final positions = data['openPositions'] as List;
 
-    expect(created.statusCode, 201);
-    final after = (await api.get('/employees')).data! as List;
-    expect(after, hasLength(before.length + 1));
-    expect(after.last, containsPair('name', 'Lucas'));
+    expect(people, hasLength(22));
+    expect(positions, hasLength(3));
+    // Só a CEO não tem gestor
+    expect(people.where((p) => p['managerId'] == null), hasLength(1));
+    expect(people.every((p) => (p['email'] as String).endsWith('@nexus.com.br')), isTrue);
+  });
+
+  test('/employees e /org-chart não existem mais', () async {
+    expect((await api.get('/employees')).statusCode, 404);
+    expect((await api.get('/org-chart')).statusCode, 404);
   });
 
   test('rota inexistente devolve 404', () async {
@@ -52,19 +59,6 @@ void main() {
 
     expect(response.statusCode, 404);
     expect(response.ensureSuccess, throwsA(isA<ApiException>().having((e) => e.statusCode, 'statusCode', 404)));
-  });
-
-  test('PUT /employees/{id} altera e GET /org-chart reflete', () async {
-    final updated = await api.put('/employees/diego', body: {'role': 'Dev Sênior'});
-    expect(updated.statusCode, 200);
-
-    final chart = (await api.get('/org-chart')).data! as Map<String, dynamic>;
-    expect(chart['name'], 'Marina');
-    final bruno = (chart['children'] as List).firstWhere((c) => c['name'] == 'Bruno') as Map;
-    final diego = (bruno['children'] as List).firstWhere((c) => c['name'] == 'Diego') as Map;
-    expect(diego['role'], 'Dev Sênior');
-
-    expect((await api.put('/employees/ninguem', body: {})).statusCode, 404);
   });
 
   test('failRate 1 lança NetworkException', () async {

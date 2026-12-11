@@ -7,6 +7,11 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/signup_screen.dart';
 import '../../features/culture/domain/culture_repository.dart';
 import '../../features/culture/presentation/culture_screen.dart';
+import '../../features/career/domain/career_repository.dart';
+import '../../features/career/domain/pdi_updater.dart';
+import '../../features/career/presentation/career_screen.dart';
+import '../../features/hierarchy/domain/hierarchy_repository.dart';
+import '../../features/hierarchy/presentation/hierarchy_screen.dart';
 import '../../features/home/domain/home_repository.dart';
 import '../../features/home/domain/mood_repository.dart';
 import '../../features/home/presentation/home_screen.dart';
@@ -18,8 +23,11 @@ import '../../features/surveys/domain/mood_recorder.dart';
 import '../../features/surveys/domain/surveys_repository.dart';
 import '../../features/surveys/presentation/surveys_screen.dart';
 import '../../shared/app_shell.dart';
-import '../../shared/coming_soon_page.dart';
+import '../../features/tracks/domain/track_enroller.dart';
+import '../../features/tracks/domain/tracks_repository.dart';
+import '../../features/tracks/presentation/tracks_screen.dart';
 import '../../shared/not_found_page.dart';
+import '../../shared/sidebar_controller.dart';
 import 'app_destination.dart';
 import 'nexus_page_route.dart';
 import 'page_title_observer.dart';
@@ -41,6 +49,12 @@ class AppRoutes {
     required this.surveysRepository,
     required this.moodRecorder,
     required this.feedbackSender,
+    required this.hierarchyRepository,
+    required this.tracksRepository,
+    required this.trackEnroller,
+    required this.careerRepository,
+    required this.pdiUpdater,
+    required this.sidebarController,
   });
 
   static const login = '/login';
@@ -50,8 +64,7 @@ class AppRoutes {
   static final culture = AppDestination.culture.route;
   static final news = AppDestination.news.route;
   static final surveys = AppDestination.surveys.route;
-  static final people = AppDestination.people.route;
-  static final orgChart = AppDestination.orgChart.route;
+  static final hierarchy = AppDestination.hierarchy.route;
   static final tracks = AppDestination.tracks.route;
   static final career = AppDestination.career.route;
 
@@ -65,6 +78,14 @@ class AppRoutes {
   final SurveysRepository surveysRepository;
   final MoodRecorder moodRecorder;
   final FeedbackSender feedbackSender;
+  final HierarchyRepository hierarchyRepository;
+  final TracksRepository tracksRepository;
+  final TrackEnroller trackEnroller;
+  final CareerRepository careerRepository;
+  final PdiUpdater pdiUpdater;
+
+  /// Menu aberto/recolhido, o mesmo em todas as páginas.
+  final SidebarController sidebarController;
 
   /// Mantém o título da aba igual ao da página aberta.
   final NavigatorObserver titleObserver = PageTitleObserver();
@@ -129,6 +150,7 @@ class AppRoutes {
     return AppShell(
       current: destination,
       onLogout: session.clear,
+      sidebarController: sidebarController,
       builder: (context, size) => switch (destination) {
         AppDestination.home => HomeScreen(
             homeRepository: homeRepository,
@@ -148,7 +170,9 @@ class AppRoutes {
             authorName: session.user?.name,
             screenSize: size,
           ),
-        _ => const ComingSoonPage(),
+        AppDestination.hierarchy => HierarchyScreen(repository: hierarchyRepository, screenSize: size),
+        AppDestination.tracks => TracksScreen(repository: tracksRepository, enroller: trackEnroller, screenSize: size),
+        AppDestination.career => CareerScreen(repository: careerRepository, pdiUpdater: pdiUpdater, screenSize: size),
       },
     );
   }

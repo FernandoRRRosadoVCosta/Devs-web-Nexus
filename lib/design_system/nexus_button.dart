@@ -3,7 +3,8 @@ import 'app_colors.dart';
 import 'app_styles.dart';
 
 /// accent: fundo amarelo com texto navy (ex.: chamada em card escuro).
-enum NexusButtonType { primary, secondary, text, accent }
+/// light: fundo branco com texto azul (ex.: chamada em faixa azul).
+enum NexusButtonType { primary, secondary, text, accent, light }
 
 class NexusButton extends StatelessWidget {
   const NexusButton({
@@ -84,6 +85,17 @@ class NexusButton extends StatelessWidget {
           style: FilledButton.styleFrom(
             backgroundColor: AppColors.accent,
             foregroundColor: AppColors.navy,
+            minimumSize: size,
+            shape: shape,
+          ),
+          child: content,
+        );
+      case NexusButtonType.light:
+        button = FilledButton(
+          onPressed: onTap,
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.surface,
+            foregroundColor: AppColors.primaryDark,
             minimumSize: size,
             shape: shape,
           ),

@@ -68,9 +68,9 @@ void main() {
     expect(currentRoute(tester), '/noticias');
     expect(find.text('Política de benefícios'), findsOneWidget);
 
-    await tester.tap(find.text('Organograma'));
+    await tester.tap(find.text('Trilhas'));
     await tester.pumpAndSettle();
-    expect(currentRoute(tester), '/organograma');
+    expect(currentRoute(tester), '/trilhas');
     // Semantics do item do menu (o que informa "selected")
     bool isSelected(String label) => tester
         .widget<Semantics>(find
@@ -81,7 +81,7 @@ void main() {
             .first)
         .properties
         .selected!;
-    expect(isSelected('Organograma'), isTrue);
+    expect(isSelected('Trilhas'), isTrue);
     expect(isSelected('Início'), isFalse);
   });
 

@@ -5,7 +5,7 @@ import 'app_styles.dart';
 class NexusTextFormField extends StatefulWidget {
   const NexusTextFormField({
     super.key,
-    required this.label,
+    this.label,
     this.hint,
     this.controller,
     this.validator,
@@ -17,7 +17,8 @@ class NexusTextFormField extends StatefulWidget {
     this.maxLines = 1,
   });
 
-  final String label;
+  /// Rótulo acima do campo; nulo = só o campo (ex.: busca).
+  final String? label;
   final String? hint;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
@@ -45,8 +46,10 @@ class _NexusTextFormFieldState extends State<NexusTextFormField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.label, style: AppTextStyles.label),
-        const SizedBox(height: AppSpacing.xs),
+        if (widget.label != null) ...[
+          Text(widget.label!, style: AppTextStyles.label),
+          const SizedBox(height: AppSpacing.xs),
+        ],
         TextFormField(
           controller: widget.controller,
           validator: widget.validator,

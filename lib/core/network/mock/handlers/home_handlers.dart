@@ -6,7 +6,13 @@ import '../mock_handler.dart';
 List<MockHandler> homeHandlers(MockDatabase db) => [
       MockRoute('GET', '/home', (_) {
         final onboarding = db.culture['progress'] as Map<String, dynamic>;
-        final track = db.tracks.first;
+        // Trilha em andamento mais avançada (a mesma de "Continue de onde parou")
+        final inProgress = db.tracks.where((t) => (t['progress'] as int) > 0 && (t['progress'] as int) < 100).toList()
+          ..sort((a, b) => (b['progress'] as int).compareTo(a['progress'] as int));
+        final track = inProgress.isEmpty ? db.tracks.first : inProgress.first;
+        final modules = track['modules'] as List;
+        final progress = track['progress'] as int;
+        final next = modules[(progress * modules.length ~/ 100).clamp(0, modules.length - 1)] as Map;
         return ApiResponse.ok({
           'userName': db.currentUser['name'],
           'role': db.currentUser['role'],
@@ -19,8 +25,8 @@ List<MockHandler> homeHandlers(MockDatabase db) => [
           },
           'track': {
             'label': track['title'],
-            'value': track['progress'],
-            'nextStep': 'Próxima aula: ${track['nextLesson']}',
+            'value': progress / 100,
+            'nextStep': 'Próxima aula: ${next['title']}',
           },
           'news': db.homeNews,
           'contacts': db.contacts,

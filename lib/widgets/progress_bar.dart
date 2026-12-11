@@ -4,9 +4,12 @@ import '../design_system/nexus_design_system.dart';
 
 /// Barra de progresso com rótulo à esquerda e porcentagem à direita.
 class ProgressBar extends StatelessWidget {
-  const ProgressBar({super.key, required this.label, required this.value});
+  const ProgressBar({super.key, required this.label, required this.value, this.color = AppColors.primary});
 
   final String label;
+
+  /// Cor da parte preenchida (ex.: verde quando concluída).
+  final Color color;
 
   /// Progresso de 0.0 a 1.0.
   final double value;
@@ -34,7 +37,7 @@ class ProgressBar extends StatelessWidget {
             child: LinearProgressIndicator(
               value: clamped,
               minHeight: AppSpacing.sm,
-              color: AppColors.primary,
+              color: color,
               backgroundColor: AppColors.primaryLight,
             ),
           ),

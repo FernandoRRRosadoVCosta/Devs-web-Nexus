@@ -6,7 +6,7 @@ class NexusBottomSheet {
 
   static Future<T?> show<T>(
     BuildContext context, {
-    required String title,
+    String? title,
     required Widget child,
   }) {
     return showModalBottomSheet<T>(
@@ -27,8 +27,11 @@ class NexusBottomSheet {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: AppTextStyles.subtitle),
-            const SizedBox(height: AppSpacing.md),
+            // Título opcional: sem ele, o conteúdo começa logo abaixo da alça
+            if (title != null) ...[
+              Text(title, style: AppTextStyles.subtitle),
+              const SizedBox(height: AppSpacing.md),
+            ],
             child,
           ],
         ),

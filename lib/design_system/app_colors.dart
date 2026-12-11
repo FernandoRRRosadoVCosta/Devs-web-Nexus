@@ -11,6 +11,11 @@ class AppColors {
   static const accent = Color(0xFFF4B740);
   /// Fundo claro para elementos amarelos (ex.: miniaturas).
   static const accentLight = Color(0xFFFDF1D9);
+  /// Texto sobre fundos amarelos claros.
+  static const accentDark = Color(0xFF8A5A00);
+  /// Rosa (ex.: time Pessoas e Cultura) e seu fundo claro.
+  static const rose = Color(0xFFB4235A);
+  static const roseLight = Color(0xFFFCE4EE);
   static const background = Color(0xFFF0F3FE);
   static const surface = Colors.white;
   static const textPrimary = Color(0xFF1F2937);

@@ -18,11 +18,15 @@ class ResponsiveGrid extends StatelessWidget {
     required this.columns,
     required this.items,
     this.spacing = AppSpacing.grid,
+    this.stretchLastRow = true,
   });
 
   final int columns;
   final List<GridItem> items;
   final double spacing;
+
+  /// false = a última linha incompleta mantém a largura das colunas.
+  final bool stretchLastRow;
 
   // Agrupa os itens em linhas respeitando o span de cada um
   List<List<GridItem>> _rows() {
@@ -43,6 +47,8 @@ class ResponsiveGrid extends StatelessWidget {
     return rows;
   }
 
+  int _used(List<GridItem> row) => row.fold(0, (sum, item) => sum + item.span.clamp(1, columns));
+
   @override
   Widget build(BuildContext context) {
     final rows = _rows();
@@ -59,6 +65,12 @@ class ResponsiveGrid extends StatelessWidget {
                   if (i > 0) SizedBox(width: spacing),
                   Expanded(flex: rows[r][i].span.clamp(1, columns), child: rows[r][i].child),
                 ],
+                // Espaços vazios no lugar das colunas que faltam
+                if (!stretchLastRow)
+                  for (var e = _used(rows[r]); e < columns; e++) ...[
+                    SizedBox(width: spacing),
+                    const Expanded(child: SizedBox.shrink()),
+                  ],
               ],
             ),
           ),
